@@ -277,7 +277,6 @@ To <dfn export>process a refill request</dfn> given an {{AutofillEvent}} |event|
     1. Let |entries| be the updated [=autofill value entries=] (re-matching the user's autofill data against the modified form).
     1. [=Queue a task=] to:
         1. [=Fire an autofill event=] with |document|, |entries|, and false.
-        1. Perform the [=autofill=] operation on |document| with |entries|.
         1. [=Resolve=] |promise| with undefined.
 
 </div>
