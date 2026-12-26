@@ -243,13 +243,13 @@ Each {{AutofillEvent}} has an associated <dfn for=AutofillEvent>refill pending f
 <div algorithm>
 To <dfn>fire an autofill event</dfn> given a [=document=] |document|, a [=list=] of [=autofill value entries=] |entries|, and a [=boolean=] |allowRefill|:
 
-1. Let |event| be the result of [=creating an event=] using {{AutofillEvent}}.
+1. Let |event| be the result of [=creating an event=] using {{AutofillEvent}} and |document|'s [=relevant realm=].
 1. Initialize |event|'s {{Event/type}} attribute to "<code>autofill</code>".
 1. Initialize |event|'s {{Event/bubbles}} attribute to false.
 1. Initialize |event|'s {{Event/cancelable}} attribute to false.
 1. Set |event|'s [=AutofillEvent/autofill values list=] to |entries|.
 1. Set |event|'s [=AutofillEvent/allow refill flag=] to |allowRefill|.
-1. Set |event|'s [=AutofillEvent/dispatch timestamp=] to the [=current high resolution time=].
+1. Set |event|'s [=AutofillEvent/dispatch timestamp=] to the [=current high resolution time=] given |event|'s [=relevant global object=].
 1. [=Dispatch=] |event| at |document|.
 1. Perform the [=autofill=] operation on |document| with |entries|.
 
@@ -264,7 +264,7 @@ after modifying the form structure, within an [=implementation-defined=] timeout
 <div algorithm="process a refill request">
 To <dfn export>process a refill request</dfn> given an {{AutofillEvent}} |event|:
 
-1. Let |now| be the [=current high resolution time=].
+1. Let |now| be the [=current high resolution time=] given |event|'s [=relevant global object=].
 1. Let |elapsed| be |now| minus |event|'s [=AutofillEvent/dispatch timestamp=].
 1. Let |refillTimeout| be an [=implementation-defined=] duration.
 1. If |elapsed| is greater than |refillTimeout|, return [=a promise rejected with=] an "{{InvalidStateError}}" {{DOMException}}.
