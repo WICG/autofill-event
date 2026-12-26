@@ -439,8 +439,8 @@ The remote end steps with |session| and |command parameters| are:
 1. If both |card| and |address| are not null, return an error with error code "invalid argument".
 1. If both |card| and |address| are null, return an error with error code "invalid argument".
 1. If the user agent is unable to perform [=autofill=], return an error with error code "unsupported operation".
-1. Let |parsed card| be the result of parsing |card| as an <code>autofill.Card</code>.
-1. Let |parsed address| be the result of parsing |address| as an <code>autofill.Address</code>.
+1. Let |parsed card| be null if |card| is null, or the result of parsing |card| as an <code>autofill.Card</code>.
+1. Let |parsed address| be null if |address| is null, or the result of parsing |address| as an <code>autofill.Address</code>.
 1. If |parsed address| is not null and contains a field whose name the user agent does not support, return an error with error code "unsupported operation".
 1. If the user agent cannot [=autofill=] |element|, return an error with error code "invalid argument".
 1. The user agent should [=autofill=] |element| and |element|'s [=form owner=], while taking into account the contents of |parsed card| and |parsed address|.
