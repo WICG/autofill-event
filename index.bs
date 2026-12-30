@@ -33,6 +33,10 @@ urlPrefix: https://dom.spec.whatwg.org/; spec: DOM
     type: dfn
         text: dispatch; url: #concept-event-dispatch
         text: fire an event; url: #concept-event-fire
+urlPrefix: https://w3c.github.io/webdriver-bidi/#; spec: WebDriver BiDi
+    type: cddl-type
+        text: browsingContext.BrowsingContext; url: cddl-type-browsingcontextbrowsingcontext
+        text: script.SharedReference; url: cddl-type-scriptsharedreference
 </pre>
 
 <pre class=link-defaults>
